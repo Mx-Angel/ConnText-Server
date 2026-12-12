@@ -8,7 +8,10 @@ export const DB_NAME = process.env.DB_NAME;
 export const DB_USER = process.env.DB_USER;
 export const DB_PASS = process.env.DB_PASS;
 
+export const AUDIT_HOST = process.env.AUDIT_HOST || '127.0.0.1';
+export const AUDIT_PORT = parseInt(process.env.AUDIT_PORT || '4000', 10);
+
 export const AUTH_HOST = process.env.AUTH_HOST || '127.0.0.1';
-export const AUTH_PORT = parseInt(process.env.AUTH_PORT || '3000', 10);
+export const AUTH_PORT = parseInt(process.env.AUTH_PORT || '4010', 10);
 
 if (!DB_NAME || !DB_USER || !DB_PASS) throw new Error('Missing database environment variables');
