@@ -20,4 +20,7 @@ export const GATEWAY_PORT = parseInt(process.env.GATEWAY_PORT || '4020', 10);
 export const MEDIA_HOST = process.env.MEDIA_HOST || '127.0.0.1';
 export const MEDIA_PORT = parseInt(process.env.MEDIA_PORT || '4030', 10);
 
+export const MESSAGING_HOST = process.env.MESSAGING_HOST || '127.0.0.1';
+export const MESSAGING_PORT = parseInt(process.env.MESSAGING_PORT || '4040', 10);
+
 if (!DB_NAME || !DB_USER || !DB_PASS) throw new Error('Missing database environment variables');
