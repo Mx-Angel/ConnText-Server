@@ -32,4 +32,7 @@ export const RTC_PORT = parseInt(process.env.RTC_PORT || '4060', 10);
 export const SERVER_MANAGEMENT_HOST = process.env.SERVER_MANAGEMENT_HOST || '127.0.0.1';
 export const SERVER_MANAGEMENT_PORT = parseInt(process.env.SERVER_MANAGEMENT_PORT || '4070', 10);
 
+export const SOCIAL_HOST = process.env.SOCIAL_HOST || '127.0.0.1';
+export const SOCIAL_PORT = parseInt(process.env.SOCIAL_PORT || '4080', 10);
+
 if (!DB_NAME || !DB_USER || !DB_PASS) throw new Error('Missing database environment variables');
