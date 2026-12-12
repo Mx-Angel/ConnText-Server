@@ -14,4 +14,7 @@ export const AUDIT_PORT = parseInt(process.env.AUDIT_PORT || '4000', 10);
 export const AUTH_HOST = process.env.AUTH_HOST || '127.0.0.1';
 export const AUTH_PORT = parseInt(process.env.AUTH_PORT || '4010', 10);
 
+export const GATEWAY_HOST = process.env.GATEWAY_HOST || '127.0.0.1';
+export const GATEWAY_PORT = parseInt(process.env.GATEWAY_PORT || '4020', 10);
+
 if (!DB_NAME || !DB_USER || !DB_PASS) throw new Error('Missing database environment variables');
