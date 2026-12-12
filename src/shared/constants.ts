@@ -26,4 +26,7 @@ export const MESSAGING_PORT = parseInt(process.env.MESSAGING_PORT || '4040', 10)
 export const NOTIFICATION_HOST = process.env.NOTIFICATION_HOST || '127.0.0.1';
 export const NOTIFICATION_PORT = parseInt(process.env.NOTIFICATION_PORT || '4050', 10);
 
+export const RTC_HOST = process.env.RTC_HOST || '127.0.0.1';
+export const RTC_PORT = parseInt(process.env.RTC_PORT || '4060', 10);
+
 if (!DB_NAME || !DB_USER || !DB_PASS) throw new Error('Missing database environment variables');
