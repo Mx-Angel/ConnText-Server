@@ -2,7 +2,6 @@
   "name": "conntext-server",
   "version": "0.0.1",
   "description": "",
-  "main": "./src/app.js",
   "workspaces": [
     "src/shared"
   ],
@@ -11,7 +10,9 @@
     "lint": "eslint src/",
     "lint:fix": "eslint src/ --fix",
     "format": "prettier --write src/",
-    "migrate": "tsx src/db/migrate.ts"
+    "migrate": "tsx src/db/migrate.ts",
+    "build-shared": "tsc --build src/shared/tsconfig.json",
+    "build-audit": "tsc --build src/audit/tsconfig.json"
   },
   "repository": {
     "type": "git",

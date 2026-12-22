@@ -7,8 +7,8 @@
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
     "target": "esnext",
+    "module": "nodenext",
     "types": [],
     // For nodejs:
     // "lib": ["esnext"],
@@ -43,7 +43,7 @@
 
     // ExpressJS Recommended Options
     "rewriteRelativeImportExtensions": true,
-    "noEmit": true,
+    "noEmit": false,
     "erasableSyntaxOnly": true
   }
 }
