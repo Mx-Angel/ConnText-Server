@@ -2,14 +2,14 @@ FROM node:24-slim AS build
 
 WORKDIR /app
 
-COPY package*.json /app
-COPY src/shared /app/src/shared
+COPY package*.json ./
+COPY src/shared ./src/shared
 RUN npm ci
 
-COPY src/audit/ /app/src/audit/
-COPY tsconfig.json /app
+COPY src/audit/ ./src/audit/
+COPY tsconfig.json .
 RUN npm run build-shared
-RUN npm run build-audit
+RUN npm run build-audit && npm prune --omit=dev
 
 FROM node:24-alpine AS development
 EXPOSE 4000
@@ -18,8 +18,8 @@ COPY .env ./
 
 COPY package*.json ./
 COPY src/shared/package.json src/shared/package.json
-RUN npm ci --omit=dev
 
+COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/src/shared/dist src/shared/
 COPY --from=build /app/src/audit/dist src/audit/
 
