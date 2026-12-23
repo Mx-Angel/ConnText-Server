@@ -14,6 +14,7 @@
     "build-shared": "tsc --build src/shared/tsconfig.json",
     "build-audit": "tsc --build src/audit/tsconfig.json",
     "build-auth": "tsc --build src/auth/tsconfig.json",
+    "build-db": "tsc --build src/db/tsconfig.json",
     "build-gateway": "tsc --build src/gateway/tsconfig.json",
     "build-media": "tsc --build src/media/tsconfig.json",
     "build-messaging": "tsc --build src/messaging/tsconfig.json",
