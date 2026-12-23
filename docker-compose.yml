@@ -15,6 +15,29 @@ services:
       - '${DB_HOST}:${DB_PORT}:${DB_PORT}'
     volumes:
       - pg-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "${DB_NAME}"]
+      interval: 30s
+      timeout: 60s
+      retries: 3
+      start_period: 30s
+      start_interval: 10s
+  migrate-db:
+    image: db:latest
+    container_name: migrate-script
+    restart: on-failure
+    environment:
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - DB_HOST=db
+      - DB_PORT=5432
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+
 
 volumes:
   pg-data:

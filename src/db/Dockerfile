@@ -13,7 +13,6 @@ RUN npm run build-db && npm prune --omit=dev
 
 FROM node:24-alpine AS development
 WORKDIR /app
-COPY .env ./
 
 COPY package*.json ./
 COPY src/shared/package.json src/shared/package.json
@@ -21,5 +20,6 @@ COPY src/shared/package.json src/shared/package.json
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/src/shared/dist src/shared/
 COPY --from=build /app/src/db/dist src/db/
+COPY --from=build /app/src/db/migrations src/db/migrations
 
-RUN npm migrate
+CMD [ "node", "src/db/migrate.js" ]
