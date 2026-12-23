@@ -12,7 +12,15 @@
     "format": "prettier --write src/",
     "migrate": "tsx src/db/migrate.ts",
     "build-shared": "tsc --build src/shared/tsconfig.json",
-    "build-audit": "tsc --build src/audit/tsconfig.json"
+    "build-audit": "tsc --build src/audit/tsconfig.json",
+    "build-auth": "tsc --build src/auth/tsconfig.json",
+    "build-gateway": "tsc --build src/gateway/tsconfig.json",
+    "build-media": "tsc --build src/media/tsconfig.json",
+    "build-messaging": "tsc --build src/messaging/tsconfig.json",
+    "build-notification": "tsc --build src/notification/tsconfig.json",
+    "build-rtc": "tsc --build src/rtc/tsconfig.json",
+    "build-server-management": "tsc --build src/server-management/tsconfig.json",
+    "build-social": "tsc --build src/social/tsconfig.json"
   },
   "repository": {
     "type": "git",
