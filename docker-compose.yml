@@ -188,6 +188,22 @@ services:
       migrate-db:
         condition: service_completed_successfully
 
+  system-management:
+    image: system-management:latest
+    container_name: system-management-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      SYSTEM_MANAGEMENT_HOST: ${SYSTEM_MANAGEMENT_HOST}
+      SYSTEM_MANAGEMENT_PORT: ${SYSTEM_MANAGEMENT_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
 
 volumes:
   pg-data:

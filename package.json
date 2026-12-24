@@ -21,7 +21,8 @@
     "build-notification": "tsc --build src/notification/tsconfig.json",
     "build-rtc": "tsc --build src/rtc/tsconfig.json",
     "build-server-management": "tsc --build src/server-management/tsconfig.json",
-    "build-social": "tsc --build src/social/tsconfig.json"
+    "build-social": "tsc --build src/social/tsconfig.json",
+    "build-system-management": "tsc --build src/system-management/tsconfig.json"
   },
   "repository": {
     "type": "git",
