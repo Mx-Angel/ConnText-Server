@@ -14,7 +14,6 @@ RUN npm run build-server-management && npm prune --omit=dev
 FROM node:24-alpine AS development
 EXPOSE 4070
 WORKDIR /app
-COPY .env ./
 
 COPY package*.json ./
 COPY src/shared/package.json src/shared/package.json

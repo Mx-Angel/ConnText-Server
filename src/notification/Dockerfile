@@ -14,7 +14,6 @@ RUN npm run build-notification && npm prune --omit=dev
 FROM node:24-alpine AS development
 EXPOSE 4050
 WORKDIR /app
-COPY .env ./
 
 COPY package*.json ./
 COPY src/shared/package.json src/shared/package.json
