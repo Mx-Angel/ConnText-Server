@@ -23,4 +23,7 @@ async function migrateDB(): Promise<void> {
   }
 }
 
-migrateDB();
+migrateDB().catch((error) => {
+  console.error('Migration failed:', error);
+  process.exit(1);
+});
