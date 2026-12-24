@@ -1,14 +1,19 @@
 name: ConnText-Server
 
+x-service-env: &service-env
+  DB_NAME: ${DB_NAME}
+  DB_USER: ${DB_USER}
+  DB_PASS: ${DB_PASS}
+
 services:
   db:
     image: postgres:${DB_VERSION}
     container_name: postgres-dev
     restart: always
     environment:
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_PASSWORD=${DB_PASS}
-      - POSTGRES_DB=${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME}
     networks:
       - backend
     ports:
@@ -28,11 +33,9 @@ services:
     container_name: migrate-script
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - DB_HOST=db
-      - DB_PORT=5432
+      <<: *service-env
+      DB_HOST: db
+      DB_PORT: 5432
     networks:
       - backend
     depends_on:
@@ -44,11 +47,9 @@ services:
     container_name: audit-service-dev
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - AUDIT_HOST=${AUDIT_HOST}
-      - AUDIT_PORT=${AUDIT_PORT}
+      <<: *service-env
+      AUDIT_HOST: ${AUDIT_HOST}
+      AUDIT_PORT: ${AUDIT_PORT}
     networks:
       - backend
     depends_on:
@@ -62,11 +63,9 @@ services:
     container_name: auth-service-dev
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - AUTH_HOST=${AUTH_HOST}
-      - AUTH_PORT=${AUTH_PORT}
+      <<: *service-env
+      AUTH_HOST: ${AUTH_HOST}
+      AUTH_PORT: ${AUTH_PORT}
     networks:
       - backend
     depends_on:
@@ -82,11 +81,9 @@ services:
     ports:
       - '${GATEWAY_HOST}:${GATEWAY_PORT}:${GATEWAY_PORT}'
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - GATEWAY_HOST=${GATEWAY_HOST}
-      - GATEWAY_PORT=${GATEWAY_PORT}
+      <<: *service-env
+      GATEWAY_HOST: ${GATEWAY_HOST}
+      GATEWAY_PORT: ${GATEWAY_PORT}
     networks:
       - backend
     depends_on:
@@ -100,11 +97,9 @@ services:
     container_name: media-service-dev
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - MEDIA_HOST=${MEDIA_HOST}
-      - MEDIA_PORT=${MEDIA_PORT}
+      <<: *service-env
+      MEDIA_HOST: ${MEDIA_HOST}
+      MEDIA_PORT: ${MEDIA_PORT}
     networks:
       - backend
     depends_on:
@@ -118,11 +113,9 @@ services:
     container_name: messaging-service-dev
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - MESSAGING_HOST=${MESSAGING_HOST}
-      - MESSAGING_PORT=${MESSAGING_PORT}
+      <<: *service-env
+      MESSAGING_HOST: ${MESSAGING_HOST}
+      MESSAGING_PORT: ${MESSAGING_PORT}
     networks:
       - backend
     depends_on:
@@ -136,11 +129,9 @@ services:
     container_name: notification-service-dev
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - NOTIFICATION_HOST=${NOTIFICATION_HOST}
-      - NOTIFICATION_PORT=${NOTIFICATION_PORT}
+      <<: *service-env
+      NOTIFICATION_HOST: ${NOTIFICATION_HOST}
+      NOTIFICATION_PORT: ${NOTIFICATION_PORT}
     networks:
       - backend
     depends_on:
@@ -154,11 +145,9 @@ services:
     container_name: rtc-service-dev
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - RTC_HOST=${RTC_HOST}
-      - RTC_PORT=${RTC_PORT}
+      <<: *service-env
+      RTC_HOST: ${RTC_HOST}
+      RTC_PORT: ${RTC_PORT}
     networks:
       - backend
     depends_on:
@@ -172,11 +161,9 @@ services:
     container_name: server-management-service-dev
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - SERVER_MANAGEMENT_HOST=${SERVER_MANAGEMENT_HOST}
-      - SERVER_MANAGEMENT_PORT=${SERVER_MANAGEMENT_PORT}
+      <<: *service-env
+      SERVER_MANAGEMENT_HOST: ${SERVER_MANAGEMENT_HOST}
+      SERVER_MANAGEMENT_PORT: ${SERVER_MANAGEMENT_PORT}
     networks:
       - backend
     depends_on:
@@ -190,11 +177,9 @@ services:
     container_name: social-service-dev
     restart: on-failure
     environment:
-      - DB_NAME=${DB_NAME}
-      - DB_USER=${DB_USER}
-      - DB_PASS=${DB_PASS}
-      - SOCIAL_HOST=${SOCIAL_HOST}
-      - SOCIAL_PORT=${SOCIAL_PORT}
+      <<: *service-env
+      SOCIAL_HOST: ${SOCIAL_HOST}
+      SOCIAL_PORT: ${SOCIAL_PORT}
     networks:
       - backend
     depends_on:
