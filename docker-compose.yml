@@ -1,20 +1,242 @@
 name: ConnText-Server
 
+x-service-env: &service-env
+  DB_NAME: ${DB_NAME}
+  DB_USER: ${DB_USER}
+  DB_PASS: ${DB_PASS}
+
 services:
   db:
     image: postgres:${DB_VERSION}
     container_name: postgres-dev
     restart: always
     environment:
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_PASSWORD=${DB_PASS}
-      - POSTGRES_DB=${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME}
     networks:
       - backend
     ports:
-      - '${DB_HOST}:${DB_PORT}:${DB_PORT}'
+      - '${DB_HOST}:${DB_PORT}:${DB_PORT}' # for debugging purposes only, remove in production
     volumes:
       - pg-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "${DB_NAME}"]
+      interval: 30s
+      timeout: 60s
+      retries: 3
+      start_period: 30s
+      start_interval: 10s
+
+  migrate-db:
+    build:
+      context: .
+      dockerfile: ./src/db/Dockerfile
+    image: db:latest
+    container_name: migrate-script
+    restart: on-failure
+    environment:
+      <<: *service-env
+      DB_HOST: db
+      DB_PORT: 5432
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+
+  audit:
+    build:
+      context: .
+      dockerfile: ./src/audit/Dockerfile
+    image: audit:latest
+    container_name: audit-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      AUDIT_HOST: ${AUDIT_HOST}
+      AUDIT_PORT: ${AUDIT_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
+  auth:
+    build:
+      context: .
+      dockerfile: ./src/auth/Dockerfile
+    image: auth:latest
+    container_name: auth-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      AUTH_HOST: ${AUTH_HOST}
+      AUTH_PORT: ${AUTH_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+  
+  gateway:
+    build:
+      context: .
+      dockerfile: ./src/gateway/Dockerfile
+    image: gateway:latest
+    container_name: gateway-service-dev
+    restart: on-failure
+    ports:
+      - '${GATEWAY_HOST}:${GATEWAY_PORT}:${GATEWAY_PORT}'
+    environment:
+      <<: *service-env
+      GATEWAY_HOST: ${GATEWAY_HOST}
+      GATEWAY_PORT: ${GATEWAY_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
+  media:
+    build:
+      context: .
+      dockerfile: ./src/media/Dockerfile
+    image: media:latest
+    container_name: media-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      MEDIA_HOST: ${MEDIA_HOST}
+      MEDIA_PORT: ${MEDIA_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
+  messaging:
+    build:
+      context: .
+      dockerfile: ./src/messaging/Dockerfile
+    image: messaging:latest
+    container_name: messaging-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      MESSAGING_HOST: ${MESSAGING_HOST}
+      MESSAGING_PORT: ${MESSAGING_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
+  notification:
+    build:
+      context: .
+      dockerfile: ./src/notification/Dockerfile
+    image: notification:latest
+    container_name: notification-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      NOTIFICATION_HOST: ${NOTIFICATION_HOST}
+      NOTIFICATION_PORT: ${NOTIFICATION_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
+  rtc:
+    build:
+      context: .
+      dockerfile: ./src/rtc/Dockerfile
+    image: rtc:latest
+    container_name: rtc-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      RTC_HOST: ${RTC_HOST}
+      RTC_PORT: ${RTC_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
+  server-management:
+    build:
+      context: .
+      dockerfile: ./src/server-management/Dockerfile
+    image: server-management:latest
+    container_name: server-management-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      SERVER_MANAGEMENT_HOST: ${SERVER_MANAGEMENT_HOST}
+      SERVER_MANAGEMENT_PORT: ${SERVER_MANAGEMENT_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
+  social:
+    build:
+      context: .
+      dockerfile: ./src/social/Dockerfile
+    image: social:latest
+    container_name: social-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      SOCIAL_HOST: ${SOCIAL_HOST}
+      SOCIAL_PORT: ${SOCIAL_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
+  system-management:
+    build:
+      context: .
+      dockerfile: ./src/system-management/Dockerfile
+    image: system-management:latest
+    container_name: system-management-service-dev
+    restart: on-failure
+    environment:
+      <<: *service-env
+      SYSTEM_MANAGEMENT_HOST: ${SYSTEM_MANAGEMENT_HOST}
+      SYSTEM_MANAGEMENT_PORT: ${SYSTEM_MANAGEMENT_PORT}
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate-db:
+        condition: service_completed_successfully
+
 
 volumes:
   pg-data:
