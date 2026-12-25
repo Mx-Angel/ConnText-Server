@@ -29,6 +29,9 @@ services:
       start_interval: 10s
 
   migrate-db:
+    build:
+      context: .
+      dockerfile: ./src/db/Dockerfile
     image: db:latest
     container_name: migrate-script
     restart: on-failure
@@ -43,6 +46,9 @@ services:
         condition: service_healthy
 
   audit:
+    build:
+      context: .
+      dockerfile: ./src/audit/Dockerfile
     image: audit:latest
     container_name: audit-service-dev
     restart: on-failure
@@ -59,6 +65,9 @@ services:
         condition: service_completed_successfully
 
   auth:
+    build:
+      context: .
+      dockerfile: ./src/auth/Dockerfile
     image: auth:latest
     container_name: auth-service-dev
     restart: on-failure
@@ -75,6 +84,9 @@ services:
         condition: service_completed_successfully
   
   gateway:
+    build:
+      context: .
+      dockerfile: ./src/gateway/Dockerfile
     image: gateway:latest
     container_name: gateway-service-dev
     restart: on-failure
@@ -93,6 +105,9 @@ services:
         condition: service_completed_successfully
 
   media:
+    build:
+      context: .
+      dockerfile: ./src/media/Dockerfile
     image: media:latest
     container_name: media-service-dev
     restart: on-failure
@@ -109,6 +124,9 @@ services:
         condition: service_completed_successfully
 
   messaging:
+    build:
+      context: .
+      dockerfile: ./src/messaging/Dockerfile
     image: messaging:latest
     container_name: messaging-service-dev
     restart: on-failure
@@ -125,6 +143,9 @@ services:
         condition: service_completed_successfully
 
   notification:
+    build:
+      context: .
+      dockerfile: ./src/notification/Dockerfile
     image: notification:latest
     container_name: notification-service-dev
     restart: on-failure
@@ -141,6 +162,9 @@ services:
         condition: service_completed_successfully
 
   rtc:
+    build:
+      context: .
+      dockerfile: ./src/rtc/Dockerfile
     image: rtc:latest
     container_name: rtc-service-dev
     restart: on-failure
@@ -157,6 +181,9 @@ services:
         condition: service_completed_successfully
 
   server-management:
+    build:
+      context: .
+      dockerfile: ./src/server-management/Dockerfile
     image: server-management:latest
     container_name: server-management-service-dev
     restart: on-failure
@@ -173,6 +200,9 @@ services:
         condition: service_completed_successfully
 
   social:
+    build:
+      context: .
+      dockerfile: ./src/social/Dockerfile
     image: social:latest
     container_name: social-service-dev
     restart: on-failure
@@ -189,6 +219,9 @@ services:
         condition: service_completed_successfully
 
   system-management:
+    build:
+      context: .
+      dockerfile: ./src/system-management/Dockerfile
     image: system-management:latest
     container_name: system-management-service-dev
     restart: on-failure

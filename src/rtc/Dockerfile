@@ -8,8 +8,8 @@ RUN npm ci
 
 COPY src/rtc/ ./src/rtc/
 COPY tsconfig.json .
-RUN npm run build-shared
-RUN npm run build-rtc && npm prune --omit=dev
+RUN npm run build:shared
+RUN npm run build:rtc && npm prune --omit=dev
 
 FROM node:24-alpine AS development
 EXPOSE 4060

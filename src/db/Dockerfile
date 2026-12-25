@@ -8,8 +8,8 @@ RUN npm ci
 
 COPY src/db/ ./src/db/
 COPY tsconfig.json .
-RUN npm run build-shared
-RUN npm run build-db && npm prune --omit=dev
+RUN npm run build:shared
+RUN npm run build:db && npm prune --omit=dev
 
 FROM node:24-alpine AS development
 WORKDIR /app

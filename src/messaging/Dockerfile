@@ -8,8 +8,8 @@ RUN npm ci
 
 COPY src/messaging/ ./src/messaging/
 COPY tsconfig.json .
-RUN npm run build-shared
-RUN npm run build-messaging && npm prune --omit=dev
+RUN npm run build:shared
+RUN npm run build:messaging && npm prune --omit=dev
 
 FROM node:24-alpine AS development
 EXPOSE 4040

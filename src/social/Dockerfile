@@ -8,8 +8,8 @@ RUN npm ci
 
 COPY src/social/ ./src/social/
 COPY tsconfig.json .
-RUN npm run build-shared
-RUN npm run build-social && npm prune --omit=dev
+RUN npm run build:shared
+RUN npm run build:social && npm prune --omit=dev
 
 FROM node:24-alpine AS development
 EXPOSE 4080
