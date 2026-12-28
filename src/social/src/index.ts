@@ -7,6 +7,16 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');
 });
 
+app.get('/social/health', (req: Request, res: Response) => {
+  let healthPlaceholder = {
+    "service_name": "Social",
+    "latency_ms": 3,
+    "message": "This is a placeholder value"
+  };
+
+  res.status(200).json(healthPlaceholder);
+})
+
 app.listen(SOCIAL_PORT, SOCIAL_HOST, () => {
   console.log(`Social listening on port ${SOCIAL_HOST}:${SOCIAL_PORT}`);
 });

@@ -7,6 +7,16 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');
 });
 
+app.get('/notification/health', (req: Request, res: Response) => {
+  let healthPlaceholder = {
+    "service_name": "Notification",
+    "latency_ms": 3,
+    "message": "This is a placeholder value"
+  };
+
+  res.status(200).json(healthPlaceholder);
+})
+
 app.listen(NOTIFICATION_PORT, NOTIFICATION_HOST, () => {
   console.log(`Notification listening on port ${NOTIFICATION_HOST}:${NOTIFICATION_PORT}`);
 });

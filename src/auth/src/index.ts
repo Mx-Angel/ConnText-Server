@@ -7,6 +7,16 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');
 });
 
+app.get('/auth/health', (req: Request, res: Response) => {
+  let healthPlaceholder = {
+    "service_name": "Auth",
+    "latency_ms": 3,
+    "message": "This is a placeholder value"
+  };
+
+  res.status(200).json(healthPlaceholder);
+})
+
 app.listen(AUTH_PORT, AUTH_HOST, () => {
   console.log(`Auth listening on port ${AUTH_HOST}:${AUTH_PORT}`);
 });

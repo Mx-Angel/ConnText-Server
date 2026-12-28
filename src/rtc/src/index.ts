@@ -7,6 +7,16 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');
 });
 
+app.get('/rtc/health', (req: Request, res: Response) => {
+  let healthPlaceholder = {
+    "service_name": "Real Time Communication",
+    "latency_ms": 3,
+    "message": "This is a placeholder value"
+  };
+
+  res.status(200).json(healthPlaceholder);
+})
+
 app.listen(RTC_PORT, RTC_HOST, () => {
   console.log(`RTC listening on port ${RTC_HOST}:${RTC_PORT}`);
 });

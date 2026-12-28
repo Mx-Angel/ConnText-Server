@@ -7,6 +7,16 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');
 });
 
+app.get('/server/health', (req: Request, res: Response) => {
+  let healthPlaceholder = {
+    "service_name": "Server Management",
+    "latency_ms": 3,
+    "message": "This is a placeholder value"
+  };
+
+  res.status(200).json(healthPlaceholder);
+})
+
 app.listen(SERVER_MANAGEMENT_PORT, SERVER_MANAGEMENT_HOST, () => {
   console.log(`Server Management listening on port ${SERVER_MANAGEMENT_HOST}:${SERVER_MANAGEMENT_PORT}`);
 });

@@ -7,6 +7,16 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');
 });
 
+app.get('/audit/health', (req: Request, res: Response) => {
+  let healthPlaceholder = {
+    "service_name": "Audit",
+    "latency_ms": 3,
+    "message": "This is a placeholder value"
+  };
+
+  res.status(200).json(healthPlaceholder);
+})
+
 app.listen(AUDIT_PORT, AUDIT_HOST, () => {
   console.log(`Audit listening on port ${AUDIT_HOST}:${AUDIT_PORT}`);
 });
