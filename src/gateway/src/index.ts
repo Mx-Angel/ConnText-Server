@@ -1,5 +1,6 @@
 import express, { type Express, type Request, type Response } from 'express';
 import { GATEWAY_HOST, GATEWAY_PORT, AUDIT_PORT, AUTH_PORT, MEDIA_PORT, MESSAGING_PORT, NOTIFICATION_PORT, RTC_PORT, SERVER_MANAGEMENT_PORT, SOCIAL_PORT } from '@conntext/shared/constants';
+import { type healthCheckResponse } from '@conntext/shared/types';
 
 const app: Express = express();
 
@@ -20,7 +21,7 @@ app.get('/gateway/health', (req: Request, res: Response) => {
   ];
 
   // Get data from all services
-  const results = serviceUrls.map((url) => getServiceHealth(url));
+  const results = serviceUrls.map((url) => getServiceHealth(url).then(res => console.log(res)));
   
   let healthPlaceholder = {
     "service_name": "Gateway",
@@ -35,19 +36,17 @@ app.listen(GATEWAY_PORT, GATEWAY_HOST, () => {
   console.log(`Gateway listening on port ${GATEWAY_HOST}:${GATEWAY_PORT}`);
 });
 
-async function getServiceHealth(serviceUrl: string): Promise<any> {
+async function getServiceHealth(serviceUrl: string): Promise<healthCheckResponse | null> {
   try {
-    const headers: Headers = new Headers();
-    headers.append('Content-Type', 'application/json');
-    headers.append('Accept', 'application/json');
-    const request: RequestInfo = new Request(serviceUrl, {
+    const response = await fetch(serviceUrl, {
       method: 'GET',
-      headers: headers
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      }
     });
 
-    const response = await fetch(request);
-
-    return await response.json();
+    return (await response.json()) as healthCheckResponse;
   } catch (error) {
     console.error(`An error occured: ${error instanceof Error ? error.cause : String(error)}`);
     return null;

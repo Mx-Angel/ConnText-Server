@@ -1,6 +1,6 @@
 {
   "name": "@conntext/shared",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,6 +13,11 @@
       "source": "./database.ts",
       "types": "./database.d.ts",
       "default": "./database.js"
+    },
+    "./types": {
+      "source": "./types.ts",
+      "types": "./types.d.ts",
+      "default": "./types.js"
     }
   }
 }
