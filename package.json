@@ -25,6 +25,7 @@
     "dev:build:social": "docker compose build social",
     "dev:build:system-management": "docker compose build system-management",
     "dev:down": "docker compose down",
+    "dev:downv": "docker compose down --volumes",
     "dev:restart": "docker compose restart",
     "build:shared": "tsc --build src/shared/tsconfig.json",
     "build:audit": "tsc --build src/audit/tsconfig.json",
