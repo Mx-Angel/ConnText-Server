@@ -21,7 +21,10 @@ app.get('/gateway/health', async (req: Request, res: Response) => {
     if (result.latency_ms === -1) {
       healthResponse.status = 'fail';
     } // TODO: Add logic to set status to 'warn' if latency is out of a certain threshold (try env var maybe?)
-    healthResponse.services[result.service_name] = result;
+    healthResponse.services[result.service_name] = {
+      latency_ms: result.latency_ms,
+      message: result.message
+    };
   }
 
   res.status(200).json(healthResponse);
