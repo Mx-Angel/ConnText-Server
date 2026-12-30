@@ -9,26 +9,31 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 app.get('/gateway/health', async (req: Request, res: Response) => {
-  // Get data from all services
-  const results = await Promise.all(SERVICE_URLS.map((url) => getServiceHealth(url)));
+  try {
+    // Get data from all services
+    const results = await Promise.all(SERVICE_URLS.map((url) => getServiceHealth(url)));
 
-  let healthResponse: HealthCheckResponseAll = {
-    status: 'pass',
-    services: {}
-  };
-
-  for (const result of results) {
-    if (result.latency_ms === -1) {
-      healthResponse.status = 'fail';
-    } // TODO: Add logic to set status to 'warn' if latency is out of a certain threshold (try env var maybe?)
-    healthResponse.services[result.service_name] = {
-      latency_ms: result.latency_ms,
-      message: result.message
+    let healthResponse: HealthCheckResponseAll = {
+      status: 'pass',
+      services: {}
     };
-  }
 
-  res.status(200).json(healthResponse);
-})
+    for (const result of results) {
+      if (result.latency_ms === -1) {
+        healthResponse.status = 'fail';
+      } // TODO: Add logic to set status to 'warn' if latency is out of a certain threshold (try env var maybe?)
+      healthResponse.services[result.service_name] = {
+        latency_ms: result.latency_ms,
+        message: result.message
+      };
+    }
+
+    res.status(200).json(healthResponse);
+  } catch (error) {
+    console.error(`An error occured: ${error instanceof Error ? error.cause : String(error)}`);
+    res.status(500).json({ status: 'fail', message: 'Internal Server Error' });
+  }
+});
 
 app.listen(GATEWAY_PORT, GATEWAY_HOST, () => {
   console.log(`Gateway listening on port ${GATEWAY_HOST}:${GATEWAY_PORT}`);
