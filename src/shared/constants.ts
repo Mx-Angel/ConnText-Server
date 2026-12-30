@@ -38,4 +38,15 @@ export const SOCIAL_PORT = parseInt(process.env.SOCIAL_PORT || '4080', 10);
 export const SYSTEM_MANAGEMENT_HOST = process.env.SYSTEM_MANAGEMENT_HOST || '127.0.0.1';
 export const SYSTEM_MANAGEMENT_PORT = parseInt(process.env.SYSTEM_MANAGEMENT_PORT || '4090', 10);
 
+export const SERVICE_URLS = [
+    `http://audit:${AUDIT_PORT}/audit/health`,
+    `http://auth:${AUTH_PORT}/auth/health`,
+    `http://media:${MEDIA_PORT}/media/health`,
+    `http://messaging:${MESSAGING_PORT}/messaging/health`,
+    `http://notification:${NOTIFICATION_PORT}/notification/health`,
+    `http://rtc:${RTC_PORT}/rtc/health`,
+    `http://server-management:${SERVER_MANAGEMENT_PORT}/server/health`,
+    `http://social:${SOCIAL_PORT}/social/health`
+  ];
+
 if (!DB_NAME || !DB_USER || !DB_PASS) throw new Error('Missing database environment variables');
