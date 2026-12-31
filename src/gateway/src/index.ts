@@ -13,7 +13,7 @@ app.get('/gateway/health', async (req: Request, res: Response) => {
   try {
     // Get data from all services
     const results: HealthCheckResponse[] = await Promise.all(SERVICE_URLS.map((url) => getServiceHealth(url)));
-    // results.push(await getDbHealth());
+    results.push(await getDbHealth());
 
     let healthResponse: HealthCheckResponseAll = {
       status: 'pass',
@@ -46,7 +46,7 @@ async function getDbHealth(): Promise<HealthCheckResponse> {
   try {
     const start = Date.now();
     await client.query('SELECT 1');
-    return { service_name: 'db', latency_ms: Date.now() - start, message: '' } as HealthCheckResponse;
+    return { service_name: 'db', latency_ms: Date.now() - start, message: 'This is a placeholder value' } as HealthCheckResponse;
   } catch (e) {
     console.error(`An error occured whilst testing the database: ${e instanceof Error ? e.message : String(e)}`);
     return { service_name: 'db', latency_ms: -1, message: 'Failed health check' };

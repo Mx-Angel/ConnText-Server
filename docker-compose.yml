@@ -16,8 +16,6 @@ services:
       POSTGRES_DB: ${DB_NAME}
     networks:
       - backend
-    ports:
-      - '${DB_HOST}:${DB_PORT}:${DB_PORT}' # for debugging purposes only, remove in production
     volumes:
       - pg-data:/var/lib/postgresql
     healthcheck:
@@ -37,8 +35,8 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      DB_HOST: db
-      DB_PORT: 5432
+      DB_CONNECTION_HOST: ${DB_CONNECTION_HOST}
+      DB_PORT: ${DB_PORT}
     networks:
       - backend
     depends_on:
@@ -54,7 +52,7 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      AUDIT_HOST: ${AUDIT_HOST}
+      AUDIT_BIND_HOST: ${AUDIT_BIND_HOST}
       AUDIT_PORT: ${AUDIT_PORT}
     networks:
       - backend
@@ -73,7 +71,7 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      AUTH_HOST: ${AUTH_HOST}
+      AUTH_BIND_HOST: ${AUTH_BIND_HOST}
       AUTH_PORT: ${AUTH_PORT}
     networks:
       - backend
@@ -91,10 +89,12 @@ services:
     container_name: gateway-service-dev
     restart: on-failure
     ports:
-      - '${GATEWAY_HOST}:${GATEWAY_PORT}:${GATEWAY_PORT}'
+      - '127.0.0.1:${GATEWAY_PORT}:${GATEWAY_PORT}'
     environment:
       <<: *service-env
-      GATEWAY_HOST: ${GATEWAY_HOST}
+      DB_CONNECTION_HOST: ${DB_CONNECTION_HOST}
+      DB_PORT: ${DB_PORT}
+      GATEWAY_BIND_HOST: ${GATEWAY_BIND_HOST}
       GATEWAY_PORT: ${GATEWAY_PORT}
     networks:
       - backend
@@ -113,7 +113,7 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      MEDIA_HOST: ${MEDIA_HOST}
+      MEDIA_BIND_HOST: ${MEDIA_BIND_HOST}
       MEDIA_PORT: ${MEDIA_PORT}
     networks:
       - backend
@@ -132,7 +132,7 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      MESSAGING_HOST: ${MESSAGING_HOST}
+      MESSAGING_BIND_HOST: ${MESSAGING_BIND_HOST}
       MESSAGING_PORT: ${MESSAGING_PORT}
     networks:
       - backend
@@ -151,7 +151,7 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      NOTIFICATION_HOST: ${NOTIFICATION_HOST}
+      NOTIFICATION_BIND_HOST: ${NOTIFICATION_BIND_HOST}
       NOTIFICATION_PORT: ${NOTIFICATION_PORT}
     networks:
       - backend
@@ -170,8 +170,8 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      RTC_HOST: ${RTC_HOST}
-      RTC_PORT: ${RTC_PORT}
+      RTC_BIND_HOST: ${RTC_BIND_HOST}
+      RTC_BIND_PORT: ${RTC_PORT}
     networks:
       - backend
     depends_on:
@@ -189,7 +189,7 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      SERVER_MANAGEMENT_HOST: ${SERVER_MANAGEMENT_HOST}
+      SERVER_MANAGEMENT_BIND_HOST: ${SERVER_MANAGEMENT_BIND_HOST}
       SERVER_MANAGEMENT_PORT: ${SERVER_MANAGEMENT_PORT}
     networks:
       - backend
@@ -208,7 +208,7 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      SOCIAL_HOST: ${SOCIAL_HOST}
+      SOCIAL_BIND_HOST: ${SOCIAL_BIND_HOST}
       SOCIAL_PORT: ${SOCIAL_PORT}
     networks:
       - backend
@@ -227,7 +227,7 @@ services:
     restart: on-failure
     environment:
       <<: *service-env
-      SYSTEM_MANAGEMENT_HOST: ${SYSTEM_MANAGEMENT_HOST}
+      SYSTEM_MANAGEMENT_BIND_HOST: ${SYSTEM_MANAGEMENT_BIND_HOST}
       SYSTEM_MANAGEMENT_PORT: ${SYSTEM_MANAGEMENT_PORT}
     networks:
       - backend
