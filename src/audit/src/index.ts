@@ -1,5 +1,5 @@
 import express, { type Express, type Request, type Response } from 'express';
-import { AUDIT_HOST, AUDIT_PORT } from '@conntext/shared/constants';
+import { AUDIT_BIND_HOST, AUDIT_PORT } from '@conntext/shared/constants';
 
 const app: Express = express();
 
@@ -17,6 +17,6 @@ app.get('/audit/health', (req: Request, res: Response) => {
   res.status(200).json(healthPlaceholder);
 })
 
-app.listen(AUDIT_PORT, AUDIT_HOST, () => {
-  console.log(`Audit listening on port ${AUDIT_HOST}:${AUDIT_PORT}`);
+app.listen(AUDIT_PORT, AUDIT_BIND_HOST, () => {
+  console.log(`Audit listening on port ${AUDIT_BIND_HOST}:${AUDIT_PORT}`);
 });

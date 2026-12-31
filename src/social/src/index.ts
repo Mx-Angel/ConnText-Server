@@ -1,5 +1,5 @@
 import express, { type Express, type Request, type Response } from 'express';
-import { SOCIAL_HOST, SOCIAL_PORT } from '@conntext/shared/constants';
+import { SOCIAL_BIND_HOST, SOCIAL_PORT } from '@conntext/shared/constants';
 
 const app: Express = express();
 
@@ -17,6 +17,6 @@ app.get('/social/health', (req: Request, res: Response) => {
   res.status(200).json(healthPlaceholder);
 })
 
-app.listen(SOCIAL_PORT, SOCIAL_HOST, () => {
-  console.log(`Social listening on port ${SOCIAL_HOST}:${SOCIAL_PORT}`);
+app.listen(SOCIAL_PORT, SOCIAL_BIND_HOST, () => {
+  console.log(`Social listening on port ${SOCIAL_BIND_HOST}:${SOCIAL_PORT}`);
 });

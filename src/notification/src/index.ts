@@ -1,5 +1,5 @@
 import express, { type Express, type Request, type Response } from 'express';
-import { NOTIFICATION_HOST, NOTIFICATION_PORT } from '@conntext/shared/constants';
+import { NOTIFICATION_BIND_HOST, NOTIFICATION_PORT } from '@conntext/shared/constants';
 
 const app: Express = express();
 
@@ -17,6 +17,6 @@ app.get('/notification/health', (req: Request, res: Response) => {
   res.status(200).json(healthPlaceholder);
 })
 
-app.listen(NOTIFICATION_PORT, NOTIFICATION_HOST, () => {
-  console.log(`Notification listening on port ${NOTIFICATION_HOST}:${NOTIFICATION_PORT}`);
+app.listen(NOTIFICATION_PORT, NOTIFICATION_BIND_HOST, () => {
+  console.log(`Notification listening on port ${NOTIFICATION_BIND_HOST}:${NOTIFICATION_PORT}`);
 });
