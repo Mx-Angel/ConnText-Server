@@ -9,6 +9,7 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');
 });
 
+// Note that no entry for gateway itself is included as round trip latency can only be measured from the caller, this will be implemented in the SDK (https://github.com/Mx-Angel/ConnText-SDK)
 app.get('/gateway/health', async (req: Request, res: Response) => {
   try {
     // Get data from all services
