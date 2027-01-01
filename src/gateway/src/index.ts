@@ -1,7 +1,7 @@
 import express, { type Express, type Request, type Response } from 'express';
 import { GATEWAY_BIND_HOST, GATEWAY_PORT, SERVICE_URLS } from '@conntext/shared/constants';
 import { connectionPool } from '@conntext/shared/database';
-import { type HealthCheckResponse, type HealthCheckResponseAll } from '@conntext/shared/types';
+import { type HealthCheckServiceResponse, type HealthCheckFullResponse } from '@conntext/shared/types';
 
 const app: Express = express();
 
@@ -12,20 +12,25 @@ app.get('/', (req: Request, res: Response) => {
 app.get('/gateway/health', async (req: Request, res: Response) => {
   try {
     // Get data from all services
-    const results: HealthCheckResponse[] = await Promise.all(SERVICE_URLS.map((url) => getServiceHealth(url)));
+    const results: HealthCheckServiceResponse[] = await Promise.all(SERVICE_URLS.map((url) => getServiceHealth(url)));
     results.push(await getDbHealth());
 
-    let healthResponse: HealthCheckResponseAll = {
+    let healthResponse: HealthCheckFullResponse = {
       status: 'pass',
       services: {}
     };
 
     for (const result of results) {
-      if (result.latency_ms === -1) {
+      if (result.status === 'warn' && healthResponse.status !== 'fail') {
+        healthResponse.status = 'warn';
+      } else if (result.status === 'fail') {
         healthResponse.status = 'fail';
-      } // TODO: Add logic to set status to 'warn' if latency is out of a certain threshold (try env var maybe?)
+      }
+      // TODO: Add logic to set status to 'warn' if latency is out of a certain threshold (try env var maybe?)
+
       healthResponse.services[result.service_name] = {
-        latency_ms: result.latency_ms,
+        status: result.status,
+        round_trip_latency_ms: result.round_trip_latency_ms ?? -1,
         message: result.message
       };
     }
@@ -41,22 +46,23 @@ app.listen(GATEWAY_PORT, GATEWAY_BIND_HOST, () => {
   console.log(`Gateway listening on port ${GATEWAY_BIND_HOST}:${GATEWAY_PORT}`);
 });
 
-async function getDbHealth(): Promise<HealthCheckResponse> {
+async function getDbHealth(): Promise<HealthCheckServiceResponse> {
   const client = await connectionPool.connect();
   try {
     const start = Date.now();
     await client.query('SELECT 1');
-    return { service_name: 'db', latency_ms: Date.now() - start, message: 'This is a placeholder value' } as HealthCheckResponse;
+    return { service_name: 'db', status: 'pass', round_trip_latency_ms: Date.now() - start, message: 'This is a placeholder value' } as HealthCheckServiceResponse;
   } catch (e) {
     console.error(`An error occured whilst testing the database: ${e instanceof Error ? e.message : String(e)}`);
-    return { service_name: 'db', latency_ms: -1, message: 'Failed health check' };
+    return { service_name: 'db', status: 'fail', round_trip_latency_ms: -1, message: 'Failed health check' } as HealthCheckServiceResponse;
   } finally {
     client.release();
   }
 }
 
-async function getServiceHealth(serviceUrl: string): Promise<HealthCheckResponse> {
+async function getServiceHealth(serviceUrl: string): Promise<HealthCheckServiceResponse> {
   try {
+    let start = Date.now();
     const response = await fetch(serviceUrl, {
       method: 'GET',
       headers: {
@@ -64,14 +70,17 @@ async function getServiceHealth(serviceUrl: string): Promise<HealthCheckResponse
         'Accept': 'application/json'
       }
     });
+    let res = await response.json();
+    res.round_trip_latency_ms = Date.now() - start;
 
-    return (await response.json()) as HealthCheckResponse;
+    return res as HealthCheckServiceResponse;
   } catch (error: unknown) {
     console.error(`An error occured: ${error instanceof Error ? error.message : String(error)}`);
     return ({
       service_name: serviceUrl.match(/\/\/([^:]*):/)?.[1],
-      latency_ms: -1,
+      status: 'fail',
+      round_trip_latency_ms: -1,
       message: "Failed health check"
-    }) as HealthCheckResponse;
+    }) as HealthCheckServiceResponse;
   }
 }

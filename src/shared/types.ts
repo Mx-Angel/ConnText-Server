@@ -1,17 +1,25 @@
-export type HealthCheckResponse = {
+export const HealthCheckStatus = {
+  PASS: 'pass',
+  WARN: 'warn',
+  FAIL: 'fail',
+} as const;
+
+export type HealthCheckStatus = (typeof HealthCheckStatus)[keyof typeof HealthCheckStatus];
+
+export type HealthCheckServiceResponse = {
   service_name: string;
-  latency_ms: number;
-  message: string;
+  status: HealthCheckStatus;
+  round_trip_latency_ms?: number;
+  message?: string | undefined;
 };
 
-export type HealthCheckStatus = 'pass' | 'warn' | 'fail';
-
-export type HealthCheckResponseAll = {
+export type HealthCheckFullResponse = {
   status: HealthCheckStatus;
   services: {
     [serviceName: string]: {
-      latency_ms: number;
-      message: string;
+      status: HealthCheckStatus;
+      round_trip_latency_ms: number;
+      message?: string | undefined;
     };
   };
 };
