@@ -14,7 +14,7 @@ export type HealthCheckServiceResponse = {
 };
 
 export type HealthCheckFullResponse = {
-  status: HealthCheckStatus;
+  overall_status: HealthCheckStatus;
   services: {
     [serviceName: string]: {
       status: HealthCheckStatus;

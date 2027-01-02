@@ -17,15 +17,15 @@ app.get('/gateway/health', async (req: Request, res: Response) => {
     results.push(await getDbHealth());
 
     let healthResponse: HealthCheckFullResponse = {
-      status: 'pass',
+      overall_status: 'pass',
       services: {}
     };
 
     for (const result of results) {
-      if (result.status === 'warn' && healthResponse.status !== 'fail') {
-        healthResponse.status = 'warn';
+      if (result.status === 'warn' && healthResponse.overall_status !== 'fail') {
+        healthResponse.overall_status = 'warn';
       } else if (result.status === 'fail') {
-        healthResponse.status = 'fail';
+        healthResponse.overall_status = 'fail';
       }
       // TODO: Add logic to set status to 'warn' if latency is out of a certain threshold (try env var maybe?)
 
@@ -39,7 +39,7 @@ app.get('/gateway/health', async (req: Request, res: Response) => {
     res.status(200).json(healthResponse);
   } catch (error: unknown) {
     console.error(`An error occured: ${error instanceof Error ? error.message : String(error)}`);
-    res.status(500).json({ status: 'fail', message: 'Internal Server Error' });
+    res.status(500).json({ overall_status: 'fail', message: 'Internal Server Error' });
   }
 });
 
